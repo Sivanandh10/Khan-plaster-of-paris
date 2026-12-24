@@ -294,21 +294,21 @@ p { margin: 0; }
 .gift { color: var(--gold-soft); }
 
 /* ============ Floating actions ============ */
-.fab-wa { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: none; align-items: center; gap: 10px; height: 60px; padding: 0 20px 0 18px; border-radius: 999px; background: #157a43; color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 14px 34px -10px rgba(31,158,90,.65); transition: transform .3s var(--ease); }
+.fab-wa { position: fixed; right: 22px; bottom: 84px; z-index: 40; display: none; align-items: center; gap: 10px; height: 60px; padding: 0 20px 0 18px; border-radius: 999px; background: #157a43; color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 14px 34px -10px rgba(31,158,90,.65); transition: transform .3s var(--ease); }
 .fab-wa .i { width: 26px; height: 26px; }
 .fab-wa:hover { transform: translateY(-3px); }
-.to-top { position: fixed; right: 30px; bottom: 98px; z-index: 40; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--plaster); color: var(--ink); display: grid; place-items: center; box-shadow: var(--relief); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s; }
+.to-top { position: fixed; right: 28px; bottom: 160px; z-index: 40; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--plaster); color: var(--ink); display: grid; place-items: center; box-shadow: var(--relief); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s; }
 .to-top.is-on { opacity: 1; visibility: visible; transform: none; }
 .to-top .ring { position: absolute; inset: 0; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 2.5; }
 .ring-bg { stroke: rgba(124,115,102,.2); }
 .ring-fg { stroke: var(--gold); stroke-dasharray: 131.95; stroke-dashoffset: 131.95; stroke-linecap: round; }
 .to-top .i { width: 20px; height: 20px; position: relative; }
-.mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #f6f1e8; box-shadow: 0 -1px 0 rgba(124,115,102,.2), 0 -12px 30px -18px rgba(0,0,0,.3); }
+.mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; padding: 8px 10px calc(48px + env(safe-area-inset-bottom)); background: #f6f1e8; box-shadow: 0 -1px 0 rgba(124,115,102,.2), 0 -12px 30px -18px rgba(0,0,0,.3); }
 .mobile-bar a { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--ink); background: var(--plaster); box-shadow: var(--relief); }
 .mobile-bar .mb-wa { background: #157a43; color: #fff; box-shadow: 0 10px 22px -12px rgba(31,158,90,.8); }
 .mobile-bar a:active { transform: scale(.97); }
-@media (max-width: 767px) { :root { --bar-h: calc(72px + env(safe-area-inset-bottom)); } .to-top { right: 16px; bottom: calc(var(--bar-h) + 14px); } }
+@media (max-width: 767px) { :root { --bar-h: calc(112px + env(safe-area-inset-bottom)); } .to-top { right: 16px; bottom: calc(var(--bar-h) + 14px); } }
 @media (min-width: 768px) { .mobile-bar { display: none; } .fab-wa { display: inline-flex; } }
 
 /* ============ Lightbox ============ */
@@ -348,3 +348,8 @@ p { margin: 0; }
   .wm-fill { clip-path: inset(0 0 0 0); }
 }
 @media (min-width: 768px) { .footer-bottom { padding-bottom: 104px; } }
+
+/* Leave the bottom-right corner free for the host's 'Powered by Netlify' badge */
+.mb-note { position: absolute; left: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--ink-soft); max-width: calc(100% - 200px); line-height: 1.2; }
+.mb-note .i { width: 14px; height: 14px; color: var(--gold-ink); }
+@media (min-width: 768px) { .footer-bottom { padding-bottom: 160px; } }
