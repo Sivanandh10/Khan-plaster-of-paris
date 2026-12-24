@@ -3,7 +3,7 @@
   --ivory: #f6f1e8;
   --plaster: #fbf8f2;
   --stone: #d6cdbd;
-  --stone-deep: #7c7366;
+  --stone-deep: #6b6357;
   --gold: #b8862a;
   --gold-soft: #d9b66a;
   --gold-ink: #8a6216;          /* gold for small text on ivory (AA) */
@@ -189,6 +189,7 @@ p { margin: 0; }
 .chip.is-on { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
 .masonry { columns: 2; column-gap: 12px; }
 @media (min-width: 900px) { .masonry { columns: 3; column-gap: 20px; } }
+[hidden] { display: none !important; }
 .tile { position: relative; display: block; width: 100%; padding: 0; border: 0; margin: 0 0 12px; break-inside: avoid; border-radius: 16px; overflow: hidden; background: var(--stone); box-shadow: 0 20px 40px -24px rgba(70,55,30,.4); cursor: zoom-in; }
 @media (min-width: 900px) { .tile { margin-bottom: 20px; border-radius: 20px; } }
 .tile img { width: 100%; height: auto; transition: transform 1s var(--ease); }
@@ -328,6 +329,10 @@ p { margin: 0; }
 /* ============ Motion setup (JS on) ============ */
 .js .hero-title, .js .hero-sub, .js .hero-ctas, .js .hero-meta, .js .hero .eyebrow-light { visibility: hidden; }
 .js .reveal-words { visibility: hidden; }
+/* Safety net: if the script never runs, show everything after 4 s */
+.js .hero-title, .js .hero-sub, .js .hero-ctas, .js .hero-meta, .js .hero .eyebrow-light, .js .reveal-words { animation: kp-show 0s 4s forwards; }
+.js-ok .hero-title, .js-ok .hero-sub, .js-ok .hero-ctas, .js-ok .hero-meta, .js-ok .hero .eyebrow-light, .js-ok .reveal-words { animation: none; }
+@keyframes kp-show { to { visibility: visible; } }
 .split-line { overflow: clip; padding-bottom: .06em; margin-bottom: -.06em; }
 
 /* ============ Reduced motion ============ */

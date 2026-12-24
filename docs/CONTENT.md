@@ -26,7 +26,7 @@ Not found, so left out: founding year, team size, prices, awards, reviews, email
 | Service | Seen in | Written in |
 |---|---|---|
 | POP false ceilings | ceiling-design, ceiling-design-2, ceiling-layers | Logo "POP CEILINGS", Google, Instagram |
-| Gypsum false ceilings | ceiling-frame (metal grid going up) | Logo "GYPSUM FALSE CEILINGS", Instagram |
+| Gypsum false ceilings | — | Logo "GYPSUM FALSE CEILINGS", Instagram |
 | Cornices & wall moulding | reel-cornice, reel-cornice-2, cornice-fixing | Logo "WALL MOULDING", Google "cornices" |
 | Arch designs | arch-moulding, arch-site, arch-wide, arch-curve, hero video | (media only) |
 | Wall panels | wall-panels, wall-panel-site | Google "PVC" |
@@ -41,7 +41,7 @@ Folder: `/home/sivanandhcc/Downloads/Khan plaster of paris`, copied to `~/khan-p
 
 | # | Type | Size | Resolution | What it shows | Group | Used? |
 |---|---|---|---|---|---|---|
-| img01 | JPEG (WhatsApp status screenshot) | 61 KB | 716×1600 (photo 716×399) | Metal grid for a ceiling on a mezzanine | Work in progress | ✅ ceiling-frame |
+| img01 | JPEG (WhatsApp status screenshot) | 61 KB | 716×1600 (photo 716×399) | Steel mezzanine deck with handrails (not clearly ceiling work) | Unclear | ❌ left out: cannot confirm what it shows |
 | img02 | JPEG (status screenshot) | 49 KB | 716×1600 | Finished cove-lit ceiling, **watermark of another phone number (70 42 22 83 75)** | Finished room | ❌ may be someone else's work |
 | img03 | JPEG (status screenshot) | 82 KB | 716×1600 (photo 716×1245) | Layered POP ceiling with round centre, boards still being jointed | False ceiling, WIP | ✅ ceiling-design |
 | img04 | JPEG (status screenshot) | 134 KB | 716×1600 (photo 716×951) | Printed blue-and-gold fluted wall panels laid out | Wall designs | ✅ wall-panels |
@@ -69,8 +69,8 @@ Groups found: false ceilings (WIP) · mouldings & arches · wall panels · team 
 
 ## 4. Chosen media
 
-Photos (11 = 8 real photos + 3 stills from their own videos; the folder holds only 9 usable photos of their work):
-arch-moulding, ceiling-design, ceiling-design-2, ceiling-layers, ceiling-frame, wall-panels, wall-panel-site, arch-site, arch-wide (video still), arch-curve (video still), cornice-fixing (video still).
+Photos (10 = 7 real photos + 3 stills from their own videos):
+arch-moulding, ceiling-design, ceiling-design-2, ceiling-layers, wall-panels, wall-panel-site, arch-site, arch-wide (video still), arch-curve (video still), cornice-fixing (video still).
 
 Clips (5 cut from the 3 videos):
 hero-arch (10 s), reel-cornice (6.9 s), reel-cornice-2 (3.1 s), reel-arch-curve (10 s), reel-arch-walk (10 s).

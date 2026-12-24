@@ -15,6 +15,7 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip, DrawSVGPlugin);
 
 const root = document.documentElement;
+root.classList.add('js-ok');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $ = (s, el = document) => el.querySelector(s);
@@ -72,7 +73,10 @@ function startHeroVideo() {
   if (!v || reduce) return;
   const go = () => {
     v.src = v.dataset.src;
-    v.play().catch(() => { /* autoplay blocked: poster stays, that is fine */ });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => { /* autoplay blocked: poster stays, that is fine */ });
+      else v.pause();
+    }).observe(v);
   };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
   if (document.readyState === 'complete') idle(go);
@@ -110,7 +114,7 @@ function plasterPour() {
     .to('.pour-back', { attr: { d: 'M0 320 L0 40 C 240 -20 480 110 720 30 C 960 -30 1200 90 1440 10 L1440 320 Z' }, ease: 'none' }, 0)
     .to('.pour', { scaleY: 2.6, ease: 'none' }, 0)
     .to('.hero-content', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
-    .to('.hero-video', { scale: 1.12, ease: 'none' }, 0);
+    .to('.hero-media', { scale: 1.12, ease: 'none' }, 0);
 }
 
 /* ---------- Header, progress bar, back-to-top ring ---------- */
@@ -179,13 +183,15 @@ function titleReveals() {
 /* ---------- Service cards: rise in, tilt + glare ---------- */
 function cards() {
   if (reduce) return;
+  gsap.set('.card', { y: 60, autoAlpha: 0, rotateX: -8 });
+  gsap.set('.why-grid li', { y: 30, autoAlpha: 0 });
   ScrollTrigger.batch('.card', {
     start: 'top 88%', once: true,
-    onEnter: (els) => gsap.from(els, { y: 60, autoAlpha: 0, rotateX: -8, duration: 1.1, ease: 'expo.out', stagger: 0.1 }),
+    onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, rotateX: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1 }),
   });
   ScrollTrigger.batch('.why-grid li', {
     start: 'top 90%', once: true,
-    onEnter: (els) => gsap.from(els, { y: 30, autoAlpha: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 }),
+    onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'expo.out', stagger: 0.08 }),
   });
   if (!finePointer) return;
   $$('.tilt').forEach((card) => {
@@ -215,7 +221,7 @@ function processStory() {
     const setActive = (i) => steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: '.process', start: 'top top', end: () => `+=${innerHeight * 3}`, pin: '.process-pin', scrub: 0.8,
+        trigger: '.process', start: 'top top', end: () => `+=${innerHeight * 3}`, pin: '.process-pin', scrub: 0.8, refreshPriority: 2,
         anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: (st) => setActive(Math.min(steps.length - 1, Math.floor(st.progress * steps.length * 0.999))),
       },
@@ -305,6 +311,7 @@ function gallery() {
     opener = t;
     render();
     dlg.showModal();
+    $('.lb-close').focus();
     lenis?.stop();
   }));
   dlg.addEventListener('close', () => { stage.replaceChildren(); lenis?.start(); opener?.focus(); });
@@ -312,13 +319,14 @@ function gallery() {
   $('.lb-prev').addEventListener('click', () => step(-1));
   $('.lb-next').addEventListener('click', () => step(1));
   dlg.addEventListener('keydown', (e) => {
+    if (e.target.closest('video')) return; // let the video seek with arrows
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft') step(-1);
   });
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === stage) dlg.close(); });
   // Swipe
   let sx = 0; let sy = 0;
-  stage.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerdown', (e) => { sx = e.target.closest('video') ? NaN : e.clientX; sy = e.clientY; });
   stage.addEventListener('pointerup', (e) => {
     const dx = e.clientX - sx; const dy = e.clientY - sy;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
@@ -345,7 +353,7 @@ function reels() {
     const dist = () => Math.max(0, track.scrollWidth - innerWidth * 0.9);
     gsap.to(track, {
       x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.reels', start: 'top top', end: () => `+=${dist()}`, pin: '.reels-pin', scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
+      scrollTrigger: { trigger: '.reels', start: 'top top', end: () => `+=${dist()}`, pin: '.reels-pin', scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1 },
     });
   });
 }
@@ -372,11 +380,12 @@ async function boot() {
   heroIntro();
   // Below-the-fold setup in small idle chunks, in page order, so no long task blocks the phone.
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 16));
-  const jobs = [titleReveals, cards, processStory, reels, footer];
+  const jobs = [processStory, reels, titleReveals, cards, footer];
   await new Promise((done) => {
     const next = () => { const job = jobs.shift(); if (!job) { done(); return; } job(); idle(next, { timeout: 300 }); };
     idle(next, { timeout: 300 });
   });
+  ScrollTrigger.sort();
   ScrollTrigger.refresh();
   setTimeout(startHeroVideo, 1600); // after the intro: the poster carries the first view
 }
