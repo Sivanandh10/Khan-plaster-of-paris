@@ -350,6 +350,6 @@ p { margin: 0; }
 @media (min-width: 768px) { .footer-bottom { padding-bottom: 104px; } }
 
 /* Leave the bottom-right corner free for the host's 'Powered by Netlify' badge */
-.mb-note { position: absolute; left: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--ink-soft); max-width: calc(100% - 200px); line-height: 1.2; }
+.mb-note { position: absolute; left: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--ink-soft); max-width: calc(100% - 200px); line-height: 1.2; white-space: nowrap; }
 .mb-note .i { width: 14px; height: 14px; color: var(--gold-ink); }
 @media (min-width: 768px) { .footer-bottom { padding-bottom: 160px; } }
